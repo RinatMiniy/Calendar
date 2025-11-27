@@ -1,0 +1,141 @@
+:root {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f172a;
+  background-color: #f5f6f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f5f6f9;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.intro h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.intro p {
+  margin: 0;
+  color: #475467;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.calendar-shell {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.time-column {
+  width: 80px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.time-column::after {
+  content: attr(data-end-label);
+  position: absolute;
+  bottom: -14px;
+  right: 4px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.time-slot {
+  height: 60px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 4px 8px 0 0;
+}
+
+.calendar-day {
+  width: 620px;
+  height: 720px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e4e7ec;
+  padding: 0 10px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.hour-divider {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.event-card {
+  position: absolute;
+  background: linear-gradient(135deg, #4e8cff, #6f73ff);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.event-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.event-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.event-time {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.event-location {
+  font-style: italic;
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-weight: 500;
+  pointer-events: none;
+}
