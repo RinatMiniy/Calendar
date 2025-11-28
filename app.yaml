@@ -1,0 +1,4 @@
+name: Calendar
+owner: glor7773
+package: .
+kind: wasmer.io/App.v0

@@ -1,8 +1,14 @@
+/**
+ * Minimal representation of an event measured in minutes from the day start.
+ */
 export type RawEvent = {
   start: number;
   end: number;
 };
 
+/**
+ * Positioned event that the calendar UI can render directly.
+ */
 export type LaidOutEvent = {
   id: number;
   top: number;
@@ -32,9 +38,16 @@ const DEFAULT_CONFIG: LayoutConfig = {
 
 const DAY_MINUTES = 12 * 60;
 
+/**
+ * Keeps computed positions inside the visible day bounds.
+ */
 const clampToDay = (value: number) =>
   Math.max(0, Math.min(value, DAY_MINUTES));
 
+/**
+ * Splits events into collision groups where every member overlaps with
+ * at least one other event in the same group.
+ */
 function buildCollisionGroups(events: InternalEvent[]): InternalEvent[][] {
   const sorted = [...events].sort((a, b) => {
     if (a.start === b.start) return a.end - b.end;
@@ -63,6 +76,10 @@ function buildCollisionGroups(events: InternalEvent[]): InternalEvent[][] {
   return groups;
 }
 
+/**
+ * Greedily fills columns so that no two overlapping events share a column,
+ * returning the total column count required for the group.
+ */
 function assignColumnsInGroup(group: InternalEvent[]): number {
   const columns: InternalEvent[][] = [];
 
@@ -90,6 +107,10 @@ function assignColumnsInGroup(group: InternalEvent[]): number {
   return columns.length;
 }
 
+/**
+ * Converts raw events into positioned blocks using the collision grouping and
+ * column assignment helpers above.
+ */
 export function computeLayout(
   rawEvents: RawEvent[],
   config: Partial<LayoutConfig> = {}

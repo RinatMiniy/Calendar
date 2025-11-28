@@ -1,73 +1,33 @@
-# React + TypeScript + Vite
+# Calendar Layout Playground
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project renders a single-day calendar similar to desktop productivity tools. A compact layout engine distributes events into columns so that overlapping appointments remain readable while the UI stays close to the visual specs from the original coding challenge.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Deterministic layout engine** (`src/components/layout.ts`) that turns a list of `RawEvent` objects into positioned blocks.
+- **Configurable viewport** (`src/components/Calendar.tsx`) that lets you experiment with hours, gaps, and overall width.
+- **Simple integration hook** (`src/hooks/useLayOutDay.ts`) exposing a `window.layOutDay` helper so you can drive the calendar from any script or console input.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the printed localhost URL and you will see the calendar populated with the default sample events. Edit `src/App.tsx` to change the default data or to connect the calendar to your own data source.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Event API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `RawEvent`: `{ start: number; end: number; }` where the numbers represent minutes from the beginning of the rendered day (09:00 equals `0`, 09:30 equals `30`, etc.).
+- `window.layOutDay(events: RawEvent[])`: provided by `useLayOutDay`. Call it from the browser console to hot-swap the current events without reloading the page.
+
+The layout engine clamps incoming values to the configured day bounds, so out-of-range events will be trimmed rather than causing runtime errors.
+
+## Layout Algorithm Overview
+
+1. Incoming events receive stable IDs for deterministic ordering.
+2. The engine groups overlapping events, detects column occupancy, and assigns each event to the earliest available column.
+3. The resulting blocks have `top`, `height`, `left`, and `width` values that the UI consumes directly as inline styles.
+
+See the inline documentation in `src/components/layout.ts` for the detailed steps.
